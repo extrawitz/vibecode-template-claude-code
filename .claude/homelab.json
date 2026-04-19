@@ -1,0 +1,36 @@
+{
+  "template": {
+    "name": "homelab-template",
+    "version": "1.0.0",
+    "description": "Claude Code template optimized for selfhosted homelab applications"
+  },
+  "lifecycle": {
+    "phases": [
+      "inventory",
+      "plan",
+      "deploy",
+      "verify",
+      "monitor",
+      "optimize"
+    ]
+  },
+  "supported_tools": [
+    "Docker & Docker Compose",
+    "Kubernetes",
+    "Traefik",
+    "Nginx",
+    "Prometheus",
+    "Grafana",
+    "Cloudflare Tunnel",
+    "Tailscale",
+    "Home Assistant",
+    "Pi-hole"
+  ],
+  "key_principles": [
+    "Infrastructure as Code",
+    "Immutable Infrastructure",
+    "Defense in Depth",
+    "Observability First",
+    "Incremental Deployment"
+  ]
+}

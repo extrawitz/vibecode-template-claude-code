@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "preDeploy": "~/.claude/hooks/deploy.sh",
+    "preSecurity": "~/.claude/hooks/security.sh",
+    "preValidate": "~/.claude/hooks/validate.sh"
+  },
+  "skills": {
+    "define": ["inventory", "optimize"],
+    "plan": ["deployment"],
+    "build": ["deploy-docker", "deploy-k8s"],
+    "verify": ["verify-deployment"],
+    "monitor": ["setup-monitoring"],
+    "review": ["security"],
+    "ship": ["rollback"]
+  },
+  "agents": ["devops-engineer", "security-auditor", "performance-tuner"],
+  "template": "homelab-template",
+  "supported_tools": [
+    "Docker",
+    "Docker Compose",
+    "Kubernetes",
+    "Traefik",
+    "Prometheus",
+    "Grafana"
+  ]
+}

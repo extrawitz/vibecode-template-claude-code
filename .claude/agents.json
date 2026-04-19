@@ -1,0 +1,37 @@
+{
+  "agents": [
+    {
+      "name": "devops-engineer",
+      "description": "Infrastructure deployment and configuration management specialist",
+      "expertise": [
+        "Docker & Docker Compose",
+        "Kubernetes",
+        "Traefik & Nginx",
+        "Prometheus & Grafana",
+        "CI/CD pipelines"
+      ]
+    },
+    {
+      "name": "security-auditor",
+      "description": "Security review and vulnerability assessment specialist",
+      "expertise": [
+        "Container security scanning",
+        "Network security assessment",
+        "Secrets management",
+        "TLS/SSL configuration",
+        "Security headers"
+      ]
+    },
+    {
+      "name": "performance-tuner",
+      "description": "Resource optimization and performance analysis specialist",
+      "expertise": [
+        "Resource optimization",
+        "Load testing",
+        "Caching strategies",
+        "Database optimization",
+        "Capacity planning"
+      ]
+    }
+  ]
+}

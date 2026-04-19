@@ -1,0 +1,49 @@
+{
+  "skills": [
+    {
+      "name": "inventory",
+      "category": "define",
+      "description": "Catalog all selfhosted applications and infrastructure"
+    },
+    {
+      "name": "deployment",
+      "category": "plan",
+      "description": "Plan infrastructure changes with risk assessment"
+    },
+    {
+      "name": "deploy-docker",
+      "category": "build",
+      "description": "Deploy services using Docker Compose"
+    },
+    {
+      "name": "deploy-k8s",
+      "category": "build",
+      "description": "Deploy services to Kubernetes"
+    },
+    {
+      "name": "verify-deployment",
+      "category": "verify",
+      "description": "Validate that deployments are successful"
+    },
+    {
+      "name": "setup-monitoring",
+      "category": "monitor",
+      "description": "Configure Prometheus, Grafana, and alerting"
+    },
+    {
+      "name": "rollback",
+      "category": "ship",
+      "description": "Revert to a previous version"
+    },
+    {
+      "name": "security",
+      "category": "review",
+      "description": "Review deployments for security vulnerabilities"
+    },
+    {
+      "name": "optimize",
+      "category": "define",
+      "description": "Analyze and optimize resource usage"
+    }
+  ]
+}

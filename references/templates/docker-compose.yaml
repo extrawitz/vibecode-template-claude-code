@@ -1,0 +1,64 @@
+# Docker Compose Template for Homelab
+# Use this as a starting point for new services
+
+version: '3.8'
+
+services:
+  # Application service
+  myapp:
+    image: ghcr.io/username/myapp:latest
+    container_name: myapp
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - TZ=${TZ}
+      - ENV=${ENV}
+      # Use secrets for sensitive data
+      - DATABASE_URL=${DATABASE_URL}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - homelab-net
+
+  # Database service (example)
+  database:
+    image: postgres:15-alpine
+    container_name: myapp-db
+    restart: unless-stopped
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    networks:
+      - homelab-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+# Traefik labels for external access (optional)
+# Remove if not using Traefik
+# labels:
+#   - "traefik.enable=true"
+#   - "traefik.http.routers.myapp.rule=Host(`myapp.example.com`)"
+#   - "traefik.http.routers.myapp.entrypoints=websecure"
+#   - "traefik.http.routers.myapp.tls.certresolver=le"
+#   - "traefik.http.services.myapp.loadbalancer.serverport=8080"
+
+volumes:
+  db-data:
+
+networks:
+  homelab-net:
+    driver: bridge
